@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f6;
+        }
+    </style>
+</head>
+<body>
+    <div id="root" class="flex items-center justify-center min-h-screen"></div>
+    <script>
+        const container = document.getElementById("root");
+        const header = document.createElement("h1");
+        const headerContent = document.createTextNode("DOM Manipulation");
+        header.appendChild(headerContent);
+        container.appendChild(header);
+        
+        //state management
+        let count = 0;
+
+        //"widget" functions
+        function buildAppBar() {
+            const appBar = document.createElement("header");
+            appBar.className = "bg-teal-500 text-white p-6 rounded-t-2xl";
+            const title = document.createElement("h1")
+            title.className = "text-2xl font-bold text-center";
+            title.textContent = "Flutter-Like Counter";
+            appBar.appendChild(title);
+            return appBar;
+        }
+        function buildCounterWidget() {
+            const container = document.createElement("div");
+            container.className = "text-center my-8";
+            const countText = document.createElement("p");
+            countText.className = "text-6xl font-extrabold text-gray-800";
+            countText.textContent = count;
+            container.appendChild(countText);
+            return container;
+        }
+        function buildButtonRow() {
+            const buttonRow = document.createElement("div");
+            buttonRow.className = "flex justify-center space-x-4 mt-6";
+            const decrementButton = document.createElement("button");
+            decrementButton.textContent = "Decrease";
+            decrementButton.className = "px-6 py-3 bg-red-500 text-white font-semibold rounded-full shadow-lg hover:bg-red-700 transition-colors";
+            decrementButton.onclick = () => {count--; updateApp();};
+            const incrementButton = document.createElement("button");
+            incrementButton.textContent = "Increase";
+            incrementButton.className = "px-6 py-3 bg-teal-500 text-white font-semibold rounded-full shadow-lg hover:bg-teal-600 transition-colors";
+            incrementButton.onclick = () => {count++; updateApp();};
+            buttonRow.appendChild(decrementButton);
+            buttonRow.appendChild(incrementButton);
+            return buttonRow;
+        }
+
+        //"build" method that rebuilds the UI
+        function buildApp() {
+            const appContainer = document.createElement("div");
+            appContainer.className = "bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full";
+            appContainer.appendChild(buildAppBar())
+            const bodyContainer = document.createElement("div");
+            bodyContainer.className = "p-6";
+            bodyContainer.appendChild(buildCounterWidget());
+            bodyContainer.appendChild(buildButtonRow());
+            appContainer.appendChild(bodyContainer);
+            return appContainer;
+        }
+
+        //the main function that runs the app
+        function updateApp() {
+            const root = document.getElementById("root");
+            root.innerHTML = "";
+            root.appendChild(buildApp());
+        }
+        window.onload = updateApp;
+        
+    </script>
+</body>
+</html>
